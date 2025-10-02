@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors - Ocean Blue */
+  --color-primary: #2563EB; /* blue-600 */
+  --color-primary-50: #EFF6FF; /* blue-50 */
+  --color-primary-100: #DBEAFE; /* blue-100 */
+  --color-primary-200: #BFDBFE; /* blue-200 */
+  --color-primary-300: #93C5FD; /* blue-300 */
+  --color-primary-400: #60A5FA; /* blue-400 */
+  --color-primary-500: #3B82F6; /* blue-500 */
+  --color-primary-600: #2563EB; /* blue-600 */
+  --color-primary-700: #1D4ED8; /* blue-700 */
+  --color-primary-800: #1E40AF; /* blue-800 */
+  --color-primary-900: #1E3A8A; /* blue-900 */
+
+  /* Secondary Colors - Sunset Orange */
+  --color-secondary: #F97316; /* orange-500 */
+  --color-secondary-50: #FFF7ED; /* orange-50 */
+  --color-secondary-100: #FFEDD5; /* orange-100 */
+  --color-secondary-200: #FED7AA; /* orange-200 */
+  --color-secondary-300: #FDBA74; /* orange-300 */
+  --color-secondary-400: #FB923C; /* orange-400 */
+  --color-secondary-500: #F97316; /* orange-500 */
+  --color-secondary-600: #EA580C; /* orange-600 */
+  --color-secondary-700: #C2410C; /* orange-700 */
+  --color-secondary-800: #9A3412; /* orange-800 */
+  --color-secondary-900: #7C2D12; /* orange-900 */
+
+  /* Accent Colors - Tropical Teal */
+  --color-accent: #14B8A6; /* teal-500 */
+  --color-accent-50: #F0FDFA; /* teal-50 */
+  --color-accent-100: #CCFBF1; /* teal-100 */
+  --color-accent-200: #99F6E4; /* teal-200 */
+  --color-accent-300: #5EEAD4; /* teal-300 */
+  --color-accent-400: #2DD4BF; /* teal-400 */
+  --color-accent-500: #14B8A6; /* teal-500 */
+  --color-accent-600: #0D9488; /* teal-600 */
+  --color-accent-700: #0F766E; /* teal-700 */
+  --color-accent-800: #115E59; /* teal-800 */
+  --color-accent-900: #134E4A; /* teal-900 */
+
+  /* Background Colors */
+  --color-background: #FAFAFA; /* gray-50 */
+  --color-surface: #FFFFFF; /* white */
+
+  /* Text Colors */
+  --color-text-primary: #1F2937; /* gray-800 */
+  --color-text-secondary: #6B7280; /* gray-500 */
+
+  /* Status Colors */
+  --color-success: #10B981; /* emerald-500 */
+  --color-warning: #F59E0B; /* amber-500 */
+  --color-error: #EF4444; /* red-500 */
+
+  /* Border Colors */
+  --color-border: #E5E7EB; /* gray-200 */
+  --color-border-light: #F3F4F6; /* gray-100 */
+
+  /* Shadow Colors */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  /* Glassmorphism */
+  --glass-backdrop: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+/* Custom Utility Classes */
+@layer utilities {
+  .glass-effect {
+    backdrop-filter: blur(20px);
+    background: var(--glass-backdrop);
+    border: 1px solid var(--glass-border);
+  }
+
+  .shadow-travel {
+    box-shadow: var(--shadow-base);
+  }
+
+  .shadow-travel-lg {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .transition-travel {
+    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-travel-slow {
+    transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hover-lift:hover {
+    transform: scale(1.02);
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .slide-up {
+    transform: translateY(100%);
+    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .slide-up.active {
+    transform: translateY(0);
+  }
+
+  .parallax-slow {
+    transform: translateY(var(--parallax-offset, 0));
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .transition-travel,
+  .transition-travel-slow,
+  .hover-lift:hover,
+  .slide-up,
+  .parallax-slow {
+    transition: none;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* Custom Components */
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-semibold transition-travel hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-white px-6 py-3 rounded-lg font-semibold transition-travel hover:bg-secondary-600 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:ring-offset-2;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-semibold transition-travel hover:bg-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:ring-offset-2;
+  }
+
+  .card-travel {
+    @apply bg-surface rounded-2xl shadow-travel transition-travel hover:shadow-travel-lg hover-lift;
+  }
+
+  .input-travel {
+    @apply w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-travel;
+  }
+
+  .modal-backdrop {
+    @apply fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-40;
+  }
+
+  .modal-content {
+    @apply bg-surface rounded-2xl shadow-xl max-w-lg w-full mx-4 transform transition-travel;
+  }
+}

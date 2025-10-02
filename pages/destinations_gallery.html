@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destinations Gallery - Travel Explorer</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Ftravelexp9423back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-gradient-to-br from-primary-50 via-accent-50 to-secondary-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <svg class="h-8 w-8 text-primary-600" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L13.09 8.26L22 9L13.09 9.74L12 16L10.91 9.74L2 9L10.91 8.26L12 2Z"/>
+                            <path d="M12 12L13.09 18.26L22 19L13.09 19.74L12 26L10.91 19.74L2 19L10.91 18.26L12 12Z" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <div class="ml-3">
+                        <h1 class="text-xl font-bold text-text-primary font-inter">Travel Explorer</h1>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="home_discovery.html" class="text-text-secondary hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-travel">Home</a>
+                        <a href="destinations_gallery.html" class="text-primary-600 bg-primary-50 px-3 py-2 rounded-md text-sm font-medium">Destinations</a>
+                        <a href="weather_details.html" class="text-text-secondary hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-travel">Weather</a>
+                        <a href="about_travel_hub.html" class="text-text-secondary hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-travel">About</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-text-secondary hover:text-primary-600 p-2 rounded-md transition-travel">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden glass-effect border-t border-white/20">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="home_discovery.html" class="text-text-secondary hover:text-primary-600 block px-3 py-2 rounded-md text-base font-medium transition-travel">Home</a>
+                <a href="destinations_gallery.html" class="text-primary-600 bg-primary-50 block px-3 py-2 rounded-md text-base font-medium">Destinations</a>
+                <a href="weather_details.html" class="text-text-secondary hover:text-primary-600 block px-3 py-2 rounded-md text-base font-medium transition-travel">Weather</a>
+                <a href="about_travel_hub.html" class="text-text-secondary hover:text-primary-600 block px-3 py-2 rounded-md text-base font-medium transition-travel">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20 pb-12">
+        <!-- Header Section -->
+        <section class="relative py-16 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary-600/20 via-accent-500/20 to-secondary-500/20"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-text-primary font-inter mb-4">
+                    Explore Destinations
+                </h1>
+                <p class="text-lg text-text-secondary font-source-sans max-w-2xl mx-auto">
+                    Discover amazing travel destinations around the world with real-time weather information and stunning imagery
+                </p>
+            </div>
+        </section>
+
+        <!-- Filter Controls -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+            <div class="glass-effect rounded-2xl p-6">
+                <!-- Desktop Filters -->
+                <div class="hidden md:block">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                        <!-- Search Bar -->
+                        <div class="md:col-span-2">
+                            <div class="relative">
+                                <input type="text" id="search-input" placeholder="Search destinations..." class="input-travel pl-10 pr-4" />
+                                <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Region Filter -->
+                        <div>
+                            <select id="region-filter" class="input-travel">
+                                <option value>All Regions</option>
+                                <option value="europe">Europe</option>
+                                <option value="asia">Asia</option>
+                                <option value="americas">Americas</option>
+                                <option value="africa">Africa</option>
+                                <option value="oceania">Oceania</option>
+                            </select>
+                        </div>
+
+                        <!-- Sort Options -->
+                        <div>
+                            <select id="sort-filter" class="input-travel">
+                                <option value="popularity">Sort by Popularity</option>
+                                <option value="alphabetical">Alphabetical</option>
+                                <option value="weather">Best Weather</option>
+                                <option value="newest">Newest</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Filter Actions -->
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-sm text-text-secondary font-source-sans" id="results-count">
+                                Showing 24 destinations
+                            </span>
+                            <button id="clear-filters" class="text-sm text-primary-600 hover:text-primary-700 font-medium transition-travel">
+                                Clear Filters
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button id="grid-view" class="p-2 rounded-lg bg-primary-50 text-primary-600 transition-travel">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M3 3h7v7H3V3zm0 11h7v7H3v-7zm11-11h7v7h-7V3zm0 11h7v7h-7v-7z"/>
+                                </svg>
+                            </button>
+                            <button id="list-view" class="p-2 rounded-lg text-text-secondary hover:bg-gray-100 transition-travel">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Filter Button -->
+                <div class="md:hidden">
+                    <button id="mobile-filter-button" class="w-full flex items-center justify-center px-4 py-3 bg-primary-600 text-white rounded-lg font-medium transition-travel hover:bg-primary-700">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.207A1 1 0 013 6.5V4z"/>
+                        </svg>
+                        Filters & Search
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destinations Grid -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="destinations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Destination Card 1 -->
+                <div class="destination-card card-travel overflow-hidden group" data-region="europe" data-name="Paris">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1502602898536-47ad22581b52?q=80&w=800&auto=format&fit=crop" alt="Paris, France" class="w-full h-full object-cover group-hover:scale-110 transition-travel-slow" loading="lazy" onerror="this.src='https://images.pexels.com/photos/338515/pexels-photo-338515.jpeg?auto=compress&cs=tinysrgb&w=800'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <div class="glass-effect rounded-lg px-2 py-1 text-white text-sm font-medium">
+                                22°C
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold font-inter mb-1">Paris</h3>
+                            <p class="text-sm opacity-90 font-source-sans">France, Europe</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-text-secondary text-sm font-source-sans mb-3">
+                            The City of Light offers romantic charm with iconic landmarks and world-class cuisine.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-text-secondary font-source-sans">
+                                <svg class="w-4 h-4 mr-1 text-warning" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.8 (2.1k reviews)
+                            </div>
+                            <a href="weather_details.html" class="text-primary-600 hover:text-primary-700 font-medium text-sm transition-travel">
+                                View Weather
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 2 -->
+                <div class="destination-card card-travel overflow-hidden group" data-region="asia" data-name="Tokyo">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.pexels.com/photos/2614818/pexels-photo-2614818.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tokyo, Japan" class="w-full h-full object-cover group-hover:scale-110 transition-travel-slow" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2017/01/28/02/24/japan-2014618_960_720.jpg'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <div class="glass-effect rounded-lg px-2 py-1 text-white text-sm font-medium">
+                                28°C
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold font-inter mb-1">Tokyo</h3>
+                            <p class="text-sm opacity-90 font-source-sans">Japan, Asia</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-text-secondary text-sm font-source-sans mb-3">
+                            Modern metropolis blending traditional culture with cutting-edge technology and cuisine.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-text-secondary font-source-sans">
+                                <svg class="w-4 h-4 mr-1 text-warning" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.9 (3.2k reviews)
+                            </div>
+                            <a href="weather_details.html" class="text-primary-600 hover:text-primary-700 font-medium text-sm transition-travel">
+                                View Weather
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 3 -->
+                <div class="destination-card card-travel overflow-hidden group" data-region="americas" data-name="New York">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop" alt="New York, USA" class="w-full h-full object-cover group-hover:scale-110 transition-travel-slow" loading="lazy" onerror="this.src='https://images.pexels.com/photos/466685/pexels-photo-466685.jpeg?auto=compress&cs=tinysrgb&w=800'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <div class="glass-effect rounded-lg px-2 py-1 text-white text-sm font-medium">
+                                18°C
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold font-inter mb-1">New York</h3>
+                            <p class="text-sm opacity-90 font-source-sans">USA, Americas</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-text-secondary text-sm font-source-sans mb-3">
+                            The city that never sleeps, featuring iconic skylines, Broadway shows, and diverse culture.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-text-secondary font-source-sans">
+                                <svg class="w-4 h-4 mr-1 text-warning" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.7 (4.5k reviews)
+                            </div>
+                            <a href="weather_details.html" class="text-primary-600 hover:text-primary-700 font-medium text-sm transition-travel">
+                                View Weather
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 4 -->
+                <div class="destination-card card-travel overflow-hidden group" data-region="europe" data-name="London">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.pixabay.com/photo/2014/11/13/23/34/london-530055_960_720.jpg" alt="London, UK" class="w-full h-full object-cover group-hover:scale-110 transition-travel-slow" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=800&auto=format&fit=crop'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <div class="glass-effect rounded-lg px-2 py-1 text-white text-sm font-medium">
+                                15°C
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold font-inter mb-1">London</h3>
+                            <p class="text-sm opacity-90 font-source-sans">United Kingdom, Europe</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-text-secondary text-sm font-source-sans mb-3">
+                            Historic capital with royal palaces, world-class museums, and vibrant cultural scene.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-text-secondary font-source-sans">
+                                <svg class="w-4 h-4 mr-1 text-warning" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.6 (1.8k reviews)
+                            </div>
+                            <a href="weather_details.html" class="text-primary-600 hover:text-primary-700 font-medium text-sm transition-travel">
+                                View Weather
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 5 -->
+                <div class="destination-card card-travel overflow-hidden group" data-region="oceania" data-name="Sydney">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.pexels.com/photos/995765/pexels-photo-995765.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sydney, Australia" class="w-full h-full object-cover group-hover:scale-110 transition-travel-slow" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=800&auto=format&fit=crop'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <div class="glass-effect rounded-lg px-2 py-1 text-white text-sm font-medium">
+                                26°C
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold font-inter mb-1">Sydney</h3>
+                            <p class="text-sm opacity-90 font-source-sans">Australia, Oceania</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-text-secondary text-sm font-source-sans mb-3">
+                            Harbor city with iconic Opera House, beautiful beaches, and laid-back Australian lifestyle.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-text-secondary font-source-sans">
+                                <svg class="w-4 h-4 mr-1 text-warning" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.8 (2.7k reviews)
+                            </div>
+                            <a href="weather_details.html" class="text-primary-600 hover:text-primary-700 font-medium text-sm transition-travel">
+                                View Weather
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 6 -->
+                <div class="destination-card card-travel overflow-hidden group" data-region="africa" data-name="Cape Town">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?q=80&w=800&auto=format&fit=crop" alt="Cape Town, South Africa" class="w-full h-full object-cover group-hover:scale-110 transition-travel-slow" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2016/02/13/12/26/aurora-1197753_960_720.jpg'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <div class="glass-effect rounded-lg px-2 py-1 text-white text-sm font-medium">
+                                20°C
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold font-inter mb-1">Cape Town</h3>
+                            <p class="text-sm opacity-90 font-source-sans">South Africa, Africa</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-text-secondary text-sm font-source-sans mb-3">
+                            Stunning coastal city with Table Mountain, wine regions, and rich cultural heritage.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-text-secondary font-source-sans">
+                                <svg class="w-4 h-4 mr-1 text-warning" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.7 (1.5k reviews)
+                            </div>
+                            <a href="weather_details.html" class="text-primary-600 hover:text-primary-700 font-medium text-sm transition-travel">
+                                View Weather
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 7 -->
+                <div class="destination-card card-travel overflow-hidden group" data-region="asia" data-name="Bali">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.pexels.com/photos/2166559/pexels-photo-2166559.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Bali, Indonesia" class="w-full h-full object-cover group-hover:scale-110 transition-travel-slow" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?q=80&w=800&auto=format&fit=crop'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <div class="glass-effect rounded-lg px-2 py-1 text-white text-sm font-medium">
+                                30°C
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold font-inter mb-1">Bali</h3>
+                            <p class="text-sm opacity-90 font-source-sans">Indonesia, Asia</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-text-secondary text-sm font-source-sans mb-3">
+                            Tropical paradise with ancient temples, pristine beaches, and spiritual wellness retreats.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-text-secondary font-source-sans">
+                                <svg class="w-4 h-4 mr-1 text-warning" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.9 (3.8k reviews)
+                            </div>
+                            <a href="weather_details.html" class="text-primary-600 hover:text-primary-700 font-medium text-sm transition-travel">
+                                View Weather
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 8 -->
+                <div class="destination-card card-travel overflow-hidden group" data-region="americas" data-name="Rio de Janeiro">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.pixabay.com/photo/2016/03/02/20/13/sunset-1232594_960_720.jpg" alt="Rio de Janeiro, Brazil" class="w-full h-full object-cover group-hover:scale-110 transition-travel-slow" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1483729558449-99ef09a8c325?q=80&w=800&auto=format&fit=crop'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute top-4 right-4">
+                            <div class="glass-effect rounded-lg px-2 py-1 text-white text-sm font-medium">
+                                25°C
+                            </div>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-bold font-inter mb-1">Rio de Janeiro</h3>
+                            <p class="text-sm opacity-90 font-source-sans">Brazil, Americas</p>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-text-secondary text-sm font-source-sans mb-3">
+                            Vibrant city with Christ the Redeemer, Copacabana Beach, and infectious carnival spirit.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-text-secondary font-source-sans">
+                                <svg class="w-4 h-4 mr-1 text-warning" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                4.6 (2.3k reviews)
+                            </div>
+                            <a href="weather_details.html" class="text-primary-600 hover:text-primary-700 font-medium text-sm transition-travel">
+                                View Weather
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button id="load-more-btn" class="btn-primary">
+                    <svg class="w-5 h-5 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    Load More Destinations
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Mobile Filter Panel -->
+    <div id="mobile-filter-panel" class="fixed inset-0 z-60 hidden">
+        <div class="modal-backdrop" onclick="closeMobileFilters()"></div>
+        <div class="fixed bottom-0 left-0 right-0 bg-surface rounded-t-2xl shadow-xl max-h-[80vh] overflow-y-auto animate-slide-up">
+            <div class="p-6">
+                <!-- Panel Header -->
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold text-text-primary font-inter">Filters & Search</h3>
+                    <button onclick="closeMobileFilters()" class="p-2 rounded-lg text-text-secondary hover:bg-gray-100 transition-travel">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Search -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-primary mb-2 font-inter">Search Destinations</label>
+                    <div class="relative">
+                        <input type="text" id="mobile-search-input" placeholder="Search destinations..." class="input-travel pl-10 pr-4" />
+                        <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Mobile Region Filter -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-primary mb-2 font-inter">Region</label>
+                    <select id="mobile-region-filter" class="input-travel">
+                        <option value>All Regions</option>
+                        <option value="europe">Europe</option>
+                        <option value="asia">Asia</option>
+                        <option value="americas">Americas</option>
+                        <option value="africa">Africa</option>
+                        <option value="oceania">Oceania</option>
+                    </select>
+                </div>
+
+                <!-- Mobile Sort Options -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-text-primary mb-2 font-inter">Sort By</label>
+                    <select id="mobile-sort-filter" class="input-travel">
+                        <option value="popularity">Sort by Popularity</option>
+                        <option value="alphabetical">Alphabetical</option>
+                        <option value="weather">Best Weather</option>
+                        <option value="newest">Newest</option>
+                    </select>
+                </div>
+
+                <!-- Mobile Actions -->
+                <div class="flex space-x-3">
+                    <button onclick="clearMobileFilters()" class="flex-1 px-6 py-3 border border-border rounded-lg font-semibold text-text-secondary hover:bg-gray-50 transition-travel">
+                        Clear All
+                    </button>
+                    <button onclick="applyMobileFilters()" class="flex-1 btn-primary">
+                        Apply Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Indicator -->
+    <div id="loading-indicator" class="fixed inset-0 z-50 hidden">
+        <div class="modal-backdrop"></div>
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="glass-effect rounded-2xl p-8 text-center">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600 mx-auto mb-4"></div>
+                <p class="text-text-primary font-inter font-medium">Loading destinations...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Mobile filter panel
+        document.getElementById('mobile-filter-button').addEventListener('click', function() {
+            document.getElementById('mobile-filter-panel').classList.remove('hidden');
+        });
+
+        function closeMobileFilters() {
+            document.getElementById('mobile-filter-panel').classList.add('hidden');
+        }
+
+        function clearMobileFilters() {
+            document.getElementById('mobile-search-input').value = '';
+            document.getElementById('mobile-region-filter').value = '';
+            document.getElementById('mobile-sort-filter').value = 'popularity';
+        }
+
+        function applyMobileFilters() {
+            // Sync mobile filters with desktop
+            document.getElementById('search-input').value = document.getElementById('mobile-search-input').value;
+            document.getElementById('region-filter').value = document.getElementById('mobile-region-filter').value;
+            document.getElementById('sort-filter').value = document.getElementById('mobile-sort-filter').value;
+            
+            applyFilters();
+            closeMobileFilters();
+        }
+
+        // Filter functionality
+        function applyFilters() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const regionFilter = document.getElementById('region-filter').value;
+            const sortFilter = document.getElementById('sort-filter').value;
+            
+            const cards = document.querySelectorAll('.destination-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                const region = card.dataset.region;
+                
+                const matchesSearch = name.includes(searchTerm);
+                const matchesRegion = !regionFilter || region === regionFilter;
+                
+                if (matchesSearch && matchesRegion) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Update results count
+            document.getElementById('results-count').textContent = `Showing ${visibleCount} destinations`;
+
+            // Sort visible cards
+            if (sortFilter !== 'popularity') {
+                sortDestinations(sortFilter);
+            }
+        }
+
+        function sortDestinations(sortType) {
+            const grid = document.getElementById('destinations-grid');
+            const cards = Array.from(grid.querySelectorAll('.destination-card[style*="block"], .destination-card:not([style])'));
+            
+            cards.sort((a, b) => {
+                const nameA = a.dataset.name;
+                const nameB = b.dataset.name;
+                
+                switch(sortType) {
+                    case 'alphabetical':
+                        return nameA.localeCompare(nameB);
+                    case 'weather':
+                        // Mock weather sorting - in real app would use actual weather data
+                        const tempA = parseInt(a.querySelector('.glass-effect').textContent);
+                        const tempB = parseInt(b.querySelector('.glass-effect').textContent);
+                        return tempB - tempA;
+                    case 'newest':
+                        // Mock newest sorting
+                        return Math.random() - 0.5;
+                    default:
+                        return 0;
+                }
+            });
+
+            // Reorder cards in DOM
+            cards.forEach(card => grid.appendChild(card));
+        }
+
+        // Clear filters
+        document.getElementById('clear-filters').addEventListener('click', function() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('region-filter').value = '';
+            document.getElementById('sort-filter').value = 'popularity';
+            applyFilters();
+        });
+
+        // Search input listener
+        document.getElementById('search-input').addEventListener('input', applyFilters);
+        document.getElementById('region-filter').addEventListener('change', applyFilters);
+        document.getElementById('sort-filter').addEventListener('change', applyFilters);
+
+        // View toggle buttons
+        document.getElementById('grid-view').addEventListener('click', function() {
+            this.classList.add('bg-primary-50', 'text-primary-600');
+            this.classList.remove('text-text-secondary', 'hover:bg-gray-100');
+            
+            document.getElementById('list-view').classList.remove('bg-primary-50', 'text-primary-600');
+            document.getElementById('list-view').classList.add('text-text-secondary', 'hover:bg-gray-100');
+            
+            // Switch to grid view
+            document.getElementById('destinations-grid').className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
+        });
+
+        document.getElementById('list-view').addEventListener('click', function() {
+            this.classList.add('bg-primary-50', 'text-primary-600');
+            this.classList.remove('text-text-secondary', 'hover:bg-gray-100');
+            
+            document.getElementById('grid-view').classList.remove('bg-primary-50', 'text-primary-600');
+            document.getElementById('grid-view').classList.add('text-text-secondary', 'hover:bg-gray-100');
+            
+            // Switch to list view
+            document.getElementById('destinations-grid').className = 'grid grid-cols-1 gap-6';
+        });
+
+        // Load more functionality
+        document.getElementById('load-more-btn').addEventListener('click', function() {
+            const button = this;
+            const originalText = button.innerHTML;
+            
+            // Show loading state
+            button.innerHTML = '<div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2 inline-block"></div>Loading...';
+            button.disabled = true;
+            
+            // Simulate loading delay
+            setTimeout(() => {
+                // In a real app, this would load more destinations from an API
+                button.innerHTML = originalText;
+                button.disabled = false;
+                
+                // For demo, just show a message
+                button.innerHTML = 'All destinations loaded';
+                button.disabled = true;
+            }, 2000);
+        });
+
+        // Initialize filters on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            applyFilters();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Escape key to close mobile filters
+            if (e.key === 'Escape') {
+                closeMobileFilters();
+            }
+            
+            // Ctrl/Cmd + K to focus search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('search-input').focus();
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
